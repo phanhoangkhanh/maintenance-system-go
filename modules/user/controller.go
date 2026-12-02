@@ -1,12 +1,18 @@
 package user
 
 import (
+	"fmt"
 	"log"
 	"net/http"
 
 	res "maintenance-system-go/controller"
+	models "maintenance-system-go/models"
 
 	"github.com/gin-gonic/gin"
+	"gorm.io/gorm"
+
+	"maintenance-system-go/config"
+	database "maintenance-system-go/database/connect"
 )
 
 type Controller struct {
@@ -69,4 +75,25 @@ func (controller *Controller) CreateOrUpdateUser(c *gin.Context) {
 		res.ResponseClient(c, 200, "Update User successful", user, 0)
 	}
 	
+}
+
+
+
+func (controller *Controller) RecordWhatsapp(c *gin.Context) {	
+	var request models.WhatsApp
+	err := c.ShouldBindJSON(&request)
+	if err != nil {
+		res.ResponseClient(c, http.StatusBadRequest, "Request params not valid", err.Error(), 0)
+		return
+	}
+	fmt.Printf("GOT INPUT: %+v\n", request)
+
+	//Hnalde repo
+	config := config.LoadConfig()
+	database := database.ConnectToDatabase(config)
+
+	result := gorm.WithResult()
+	err = gorm.G[models.WhatsApp](database, result).Create(c.Request.Context(), &request)
+
+	res.ResponseClient(c, 200, "Record Whatsapp successful", request, 0)
 }

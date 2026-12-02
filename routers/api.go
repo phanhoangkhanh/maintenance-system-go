@@ -12,6 +12,9 @@ func (r *Router) RegisterAPIRoutes(app *app.App) {
 	userController := app.User.Controller
 	r.Engine.POST("/login", userController.Login)
 
+	//whatsapp APIs
+	r.Engine.POST("/api/whatsapp", userController.RecordWhatsapp)
+
 	//After Login
 	hasLoginRoute := r.Engine.Group("/v1") 
 	userMiddleware := app.Middleware.User

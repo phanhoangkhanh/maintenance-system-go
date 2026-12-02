@@ -44,7 +44,6 @@ var BridgeChannel = make(chan tradingSocket.MarketPriceInfo, 1000)
 func InitApp() *App {
 	//Load all config params
 	config := config.LoadConfig()
-
 	database := database.ConnectToDatabase(config)
 	redisClient := myredis.InitRedis(config)
 

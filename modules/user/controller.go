@@ -87,6 +87,8 @@ func (controller *Controller) RecordWhatsapp(c *gin.Context) {
 		return
 	}
 	fmt.Printf("GOT INPUT: %+v\n", request)
+	request.PeerID = request.Peer.WhatsappID 
+	request.OriginID = request.Origin.WhatsappID 
 
 	//Hnalde repo
 	config := config.LoadConfig()
